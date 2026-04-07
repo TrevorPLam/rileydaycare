@@ -2,100 +2,17 @@ import type { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Home, 
-  Sun, 
   Shield,
-  Blocks,
-  UtensilsCrossed,
   BookOpen,
-  Trees,
+  Sun,
   CheckCircle2
 } from "lucide-react";
+import { facilityFeaturesData, safetyMeasuresData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Our Facilities",
   description: "Tour our safe, nurturing facilities at Riley Day Care. Clean classrooms, outdoor play areas, and age-appropriate learning spaces in Dallas, TX.",
 };
-
-const facilityFeatures = [
-  {
-    title: "Classrooms",
-    description: "Bright, spacious classrooms designed for each age group with age-appropriate furniture, learning centers, and plenty of natural light.",
-    icon: Home,
-    features: [
-      "Age-appropriate furniture and equipment",
-      "Learning centers for different activities",
-      "Natural lighting and ventilation",
-      "Child-safe materials and toys",
-    ],
-  },
-  {
-    title: "Outdoor Play Areas",
-    description: "Secure outdoor spaces where children can run, play, and explore nature while developing gross motor skills.",
-    icon: Trees,
-    features: [
-      "Fenced and secure play areas",
-      "Age-appropriate playground equipment",
-      "Shaded areas for hot days",
-      "Nature exploration garden",
-    ],
-  },
-  {
-    title: "Safety Features",
-    description: "Your child's safety is built into every aspect of our facility, from secure entry systems to child-proofed spaces.",
-    icon: Shield,
-    features: [
-      "Controlled access entry system",
-      "Security cameras in common areas",
-      "Child-proofed electrical outlets",
-      "Emergency exits and procedures",
-    ],
-  },
-  {
-    title: "Activity Areas",
-    description: "Dedicated spaces for different types of activities, from arts and crafts to quiet reading time.",
-    icon: Blocks,
-    features: [
-      "Art and craft station",
-      "Reading corner with library",
-      "Dramatic play area",
-      "Music and movement space",
-    ],
-  },
-  {
-    title: "Dining Area",
-    description: "Clean, cheerful spaces where children enjoy nutritious meals and learn healthy eating habits.",
-    icon: UtensilsCrossed,
-    features: [
-      "Child-sized tables and chairs",
-      "High chairs for infants",
-      "Easy-to-clean surfaces",
-      "Allergy-aware food preparation",
-    ],
-  },
-  {
-    title: "Rest Areas",
-    description: "Quiet, comfortable spaces for nap time where children can rest and recharge.",
-    icon: Sun,
-    features: [
-      "Individual cots and bedding",
-      "Dimmed lighting for rest time",
-      "Quiet, calm atmosphere",
-      "Separate infant sleep room",
-    ],
-  },
-];
-
-const safetyMeasures = [
-  "All toys and equipment regularly sanitized",
-  "Daily cleaning and weekly deep cleaning schedule",
-  "Hand washing stations accessible to children",
-  "Separate diapering and food preparation areas",
-  "Regular safety inspections of all equipment",
-  "Emergency preparedness plans and drills",
-  "Secure medication storage and administration logs",
-  "Allergen-aware environment with clear protocols",
-];
 
 export default function FacilitiesPage() {
   return (
@@ -118,7 +35,7 @@ export default function FacilitiesPage() {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {facilityFeatures.map((facility) => (
+            {facilityFeaturesData.map((facility) => (
               <Card key={facility.title} className="h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
@@ -155,7 +72,7 @@ export default function FacilitiesPage() {
                 children can thrive.
               </p>
               <div className="space-y-3">
-                {safetyMeasures.map((measure, index) => (
+                {safetyMeasuresData.map((measure, index) => (
                   <div key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <span>{measure}</span>

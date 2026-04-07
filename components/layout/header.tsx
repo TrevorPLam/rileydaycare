@@ -5,15 +5,7 @@ import { Phone, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { useState } from "react";
-
-const navItems = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about/" },
-  { name: "Programs", href: "/programs/" },
-  { name: "Staff", href: "/staff/" },
-  { name: "Facilities", href: "/facilities/" },
-  { name: "Contact", href: "/contact/" },
-];
+import { navItemsData, contactInfoData } from "@/lib/data";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,7 +20,7 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center space-x-6">
-          {navItems.map((item) => (
+          {navItemsData.map((item) => (
             <Link
               key={item.name}
               href={item.href}
@@ -42,13 +34,13 @@ export function Header() {
         {/* Contact Info & CTA */}
         <div className="hidden lg:flex items-center space-x-4">
           <a
-            href="tel:+19722860357"
-            className="flex items-center text-sm font-medium text-primary hover:text-primary/80"
+            href={`tel:${contactInfoData.phone.raw}`}
+            className="flex items-center text-sm font-medium text-primary hover:text-primary/80 transition-colors"
           >
             <Phone className="mr-2 h-4 w-4" />
-            (972) 286-0357
+            {contactInfoData.phone.formatted}
           </a>
-          <Button size="sm">
+          <Button size="sm" asChild>
             <Link href="/contact/">Schedule Tour</Link>
           </Button>
         </div>
@@ -71,7 +63,7 @@ export function Header() {
                 </SheetClose>
               </div>
               <nav className="flex flex-col space-y-4">
-                {navItems.map((item) => (
+                {navItemsData.map((item) => (
                   <SheetClose key={item.name}>
                     <Link
                       href={item.href}
@@ -84,13 +76,13 @@ export function Header() {
               </nav>
               <div className="border-t pt-4">
                 <a
-                  href="tel:+19722860357"
-                  className="flex items-center text-primary font-medium mb-4"
+                  href={`tel:${contactInfoData.phone.raw}`}
+                  className="flex items-center text-primary font-medium mb-4 transition-colors hover:text-primary/80"
                 >
                   <Phone className="mr-2 h-5 w-5" />
-                  (972) 286-0357
+                  {contactInfoData.phone.formatted}
                 </a>
-                <Button className="w-full">
+                <Button className="w-full" asChild>
                   <Link href="/contact/">Schedule a Tour</Link>
                 </Button>
               </div>

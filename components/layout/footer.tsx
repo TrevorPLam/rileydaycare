@@ -1,14 +1,6 @@
 import Link from "next/link";
 import { Phone, MapPin, Clock, Heart, Share2, MessageCircle } from "lucide-react";
-
-const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About Us", href: "/about/" },
-  { name: "Programs", href: "/programs/" },
-  { name: "Staff", href: "/staff/" },
-  { name: "Facilities", href: "/facilities/" },
-  { name: "Contact", href: "/contact/" },
-];
+import { quickLinksData, contactInfoData, socialLinksData } from "@/lib/data";
 
 export function Footer() {
   return (
@@ -23,24 +15,18 @@ export function Footer() {
               Your child&apos;s home away from home.
             </p>
             <div className="flex space-x-4">
-              <a
-                href="https://facebook.com/rileydaycare"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary"
-                aria-label="Facebook"
-              >
-                <Share2 className="h-5 w-5" />
-              </a>
-              <a
-                href="https://instagram.com/rileydaycare"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary"
-                aria-label="Instagram"
-              >
-                <MessageCircle className="h-5 w-5" />
-              </a>
+              {socialLinksData.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  aria-label={social.name}
+                >
+                  {social.icon === "facebook" ? <Share2 className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -48,7 +34,7 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {quickLinks.map((link) => (
+              {quickLinksData.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
@@ -68,23 +54,23 @@ export function Footer() {
               <li className="flex items-start">
                 <MapPin className="mr-2 h-5 w-5 text-primary shrink-0" />
                 <span className="text-sm text-muted-foreground">
-                  1509 Haymarket Rd<br />
-                  Dallas, TX 75253
+                  {contactInfoData.address.street}<br />
+                  {contactInfoData.address.city}, {contactInfoData.address.state} {contactInfoData.address.zip}
                 </span>
               </li>
               <li className="flex items-center">
                 <Phone className="mr-2 h-5 w-5 text-primary shrink-0" />
                 <a
-                  href="tel:+19722860357"
-                  className="text-sm text-muted-foreground hover:text-primary"
+                  href={`tel:${contactInfoData.phone.raw}`}
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
-                  (972) 286-0357
+                  {contactInfoData.phone.formatted}
                 </a>
               </li>
               <li className="flex items-start">
                 <Clock className="mr-2 h-5 w-5 text-primary shrink-0" />
                 <span className="text-sm text-muted-foreground">
-                  Mon-Fri: 6:30 AM - 6:30 PM
+                  {contactInfoData.hours.weekday}
                 </span>
               </li>
             </ul>

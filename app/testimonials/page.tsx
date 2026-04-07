@@ -3,62 +3,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Star, Quote, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { testimonialsData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Parent Testimonials",
   description: "Read what Dallas parents say about Riley Day Care. Real reviews from families who trust us with their children's care and education.",
 };
-
-const testimonials = [
-  {
-    name: "Sarah Mitchell",
-    location: "Dallas, TX",
-    role: "Parent of 2 children",
-    content: "Riley Day Care has been an absolute blessing for our family. The staff treats my children like their own, and I never worry when I drop them off. My kids have learned so much and made wonderful friends. The communication from the teachers is excellent - I always know what my children did during the day.",
-    rating: 5,
-    program: "Toddler & Preschool",
-  },
-  {
-    name: "Michael Torres",
-    location: "Dallas, TX",
-    role: "Father of toddler",
-    content: "As a first-time dad, I was nervous about daycare. Riley Day Care made the transition so smooth. They were patient with all my questions and helped my son adjust gradually. Now he runs to the door excited to see his teachers every morning! The facility is always clean and well-organized.",
-    rating: 5,
-    program: "Toddler Program",
-  },
-  {
-    name: "Jennifer Lewis",
-    location: "Dallas, TX",
-    role: "Parent of preschooler",
-    content: "The preschool program at Riley Day Care prepared my daughter beautifully for kindergarten. She entered school knowing her letters, numbers, and most importantly, how to socialize and follow classroom routines. The teachers genuinely care about each child's development.",
-    rating: 5,
-    program: "Preschool Program",
-  },
-  {
-    name: "Amanda Rodriguez",
-    location: "Dallas, TX",
-    role: "Mother of infant",
-    content: "I was so anxious about leaving my 3-month-old, but the infant room teachers put me at ease immediately. They send me photos throughout the day and give detailed updates at pickup. My baby is always happy and well-cared for. I couldn't ask for better infant care!",
-    rating: 5,
-    program: "Infant Care",
-  },
-  {
-    name: "David Chen",
-    location: "Dallas, TX",
-    role: "Father of 2 children",
-    content: "We've been with Riley Day Care for 4 years now, and both our children have thrived here. The staff is consistent - low turnover means my kids have formed real bonds with their teachers. The facility is secure, clean, and full of educational materials. Highly recommend!",
-    rating: 5,
-    program: "All Programs",
-  },
-  {
-    name: "Lisa Thompson",
-    location: "Dallas, TX",
-    role: "Parent of preschooler",
-    content: "Riley Day Care feels like an extension of our family. The director knows every child by name, and the teachers are so nurturing. My son has flourished socially and academically. I especially appreciate how they handle conflicts between children - teaching empathy and kindness.",
-    rating: 5,
-    program: "Preschool Program",
-  },
-];
 
 const stats = [
   { value: "5.0", label: "Average Rating" },
@@ -104,7 +54,7 @@ export default function TestimonialsPage() {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
+            {testimonialsData.map((testimonial, index) => (
               <Card key={index} className="h-full flex flex-col">
                 <CardContent className="p-6 flex-1 flex flex-col">
                   <div className="flex mb-4">

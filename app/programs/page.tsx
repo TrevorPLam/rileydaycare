@@ -2,119 +2,17 @@ import type { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Baby, 
-  Users, 
-  GraduationCap,
   Clock,
+  Users,
   Utensils,
-  Sun,
-  BookOpen,
-  Music,
-  Palette,
   CheckCircle2
 } from "lucide-react";
+import { programsData, curriculumAreasData, dailyScheduleData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Programs",
   description: "Explore our age-appropriate childcare programs: Infant Care, Toddler Program, and Preschool at Riley Day Care in Dallas, TX.",
 };
-
-const programs = [
-  {
-    title: "Infant Care",
-    age: "6 weeks - 12 months",
-    icon: Baby,
-    schedule: "Full-time care, Monday-Friday, 6:30 AM - 6:30 PM",
-    description: "Our infant program provides a warm, nurturing environment where your baby will receive individualized attention and care. We follow your child's unique schedule while introducing age-appropriate stimulation and activities.",
-    features: [
-      "Individualized care plans",
-      "Safe, sanitized play areas",
-      "Daily parent communication sheets",
-      "Tummy time and motor skill development",
-      "Sensory exploration activities",
-      "Nap time in secure cribs",
-    ],
-    ratio: "1:4 (1 caregiver per 4 infants)",
-  },
-  {
-    title: "Toddler Program",
-    age: "1 - 3 years",
-    icon: Users,
-    schedule: "Full-time care, Monday-Friday, 6:30 AM - 6:30 PM",
-    description: "Toddlers are busy exploring the world! Our program balances structured learning with plenty of play, helping children develop language, motor skills, and social abilities in a safe, engaging environment.",
-    features: [
-      "Potty training support",
-      "Circle time and story time",
-      "Arts and crafts activities",
-      "Outdoor play and exploration",
-      "Language development focus",
-      "Social skills building",
-    ],
-    ratio: "1:5 (1 caregiver per 5 toddlers)",
-  },
-  {
-    title: "Preschool Program",
-    age: "3 - 5 years",
-    icon: GraduationCap,
-    schedule: "Full-time care, Monday-Friday, 6:30 AM - 6:30 PM",
-    description: "Our preschool program prepares children for kindergarten success through a curriculum that builds academic foundations while fostering creativity, independence, and social skills.",
-    features: [
-      "Pre-reading and writing skills",
-      "Basic math concepts",
-      "Science exploration",
-      "Creative arts and music",
-      "Computer literacy introduction",
-      "Social and emotional development",
-    ],
-    ratio: "1:8 (1 teacher per 8 preschoolers)",
-  },
-];
-
-const curriculumAreas = [
-  {
-    title: "Language & Literacy",
-    icon: BookOpen,
-    description: "Reading, storytelling, vocabulary building, and pre-writing skills",
-  },
-  {
-    title: "Creative Arts",
-    icon: Palette,
-    description: "Drawing, painting, crafts, and creative expression",
-  },
-  {
-    title: "Music & Movement",
-    icon: Music,
-    description: "Songs, instruments, dancing, and rhythm activities",
-  },
-  {
-    title: "Physical Development",
-    icon: Sun,
-    description: "Outdoor play, gross motor skills, and coordination",
-  },
-  {
-    title: "Social Skills",
-    icon: Users,
-    description: "Sharing, cooperation, conflict resolution, and friendship",
-  },
-  {
-    title: "Healthy Habits",
-    icon: Utensils,
-    description: "Nutritious meals, hygiene, and self-care skills",
-  },
-];
-
-const dailySchedule = [
-  { time: "6:30 - 8:00 AM", activity: "Arrival / Free Play / Breakfast" },
-  { time: "8:00 - 9:00 AM", activity: "Circle Time / Calendar / Songs" },
-  { time: "9:00 - 10:30 AM", activity: "Learning Centers / Activities" },
-  { time: "10:30 - 11:00 AM", activity: "Snack Time" },
-  { time: "11:00 - 12:00 PM", activity: "Outdoor Play / Gross Motor" },
-  { time: "12:00 - 1:00 PM", activity: "Lunch" },
-  { time: "1:00 - 3:00 PM", activity: "Rest Time / Quiet Activities" },
-  { time: "3:00 - 3:30 PM", activity: "Snack Time" },
-  { time: "3:30 - 4:30 PM", activity: "Afternoon Activities / Arts" },
-  { time: "4:30 - 6:30 PM", activity: "Free Play / Parent Pickup" },
-];
 
 export default function ProgramsPage() {
   return (
@@ -138,7 +36,7 @@ export default function ProgramsPage() {
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-12">
-            {programs.map((program, index) => (
+            {programsData.map((program, index) => (
               <Card key={program.title} className="overflow-hidden">
                 <div className="grid lg:grid-cols-3">
                   <div className={`bg-primary/5 p-8 flex flex-col justify-center ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
@@ -186,7 +84,7 @@ export default function ProgramsPage() {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {curriculumAreas.map((area) => (
+            {curriculumAreasData.map((area) => (
               <Card key={area.title} className="h-full">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
@@ -216,7 +114,7 @@ export default function ProgramsPage() {
             <Card>
               <CardContent className="p-0">
                 <div className="divide-y">
-                  {dailySchedule.map((item, index) => (
+                  {dailyScheduleData.map((item, index) => (
                     <div key={index} className="flex py-4 px-6">
                       <div className="w-32 sm:w-40 shrink-0 font-medium text-sm">
                         {item.time}

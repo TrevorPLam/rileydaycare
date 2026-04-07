@@ -3,66 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Heart, 
-  Shield, 
-  GraduationCap, 
-  Users, 
-  Clock, 
-  MapPin, 
-  Phone, 
+  Heart,
   Star,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  Phone,
 } from "lucide-react";
-
-const programs = [
-  {
-    title: "Infant Care",
-    age: "6 weeks - 12 months",
-    description: "Nurturing, individualized care in a safe, stimulating environment designed for your baby's development.",
-    icon: Heart,
-  },
-  {
-    title: "Toddler Program",
-    age: "1 - 3 years",
-    description: "Active learning through play, promoting motor skills, language development, and social interaction.",
-    icon: Users,
-  },
-  {
-    title: "Preschool Program",
-    age: "3 - 5 years",
-    description: "Preparing your child for kindergarten with structured learning activities and creative exploration.",
-    icon: GraduationCap,
-  },
-];
-
-const testimonials = [
-  {
-    name: "Sarah M.",
-    role: "Parent of 2 children",
-    content: "Riley Day Care has been a blessing for our family. The staff is loving, professional, and truly cares about each child. My kids look forward to going every day!",
-    rating: 5,
-  },
-  {
-    name: "Michael T.",
-    role: "Father of toddler",
-    content: "As a first-time parent, I was nervous about daycare. The team at Riley made the transition so smooth. Their communication and care exceeded all my expectations.",
-    rating: 5,
-  },
-  {
-    name: "Jennifer L.",
-    role: "Parent of preschooler",
-    content: "The preschool program prepared my daughter beautifully for kindergarten. She's thriving in school thanks to the foundation she built at Riley Day Care.",
-    rating: 5,
-  },
-];
-
-const trustBadges = [
-  { icon: Shield, text: "Licensed & Insured" },
-  { icon: CheckCircle2, text: "CPR Certified Staff" },
-  { icon: Users, text: "Low Child-to-Staff Ratio" },
-  { icon: Clock, text: "Flexible Hours" },
-];
+import { programsData, testimonialsData, trustBadgesData, contactInfoData } from "@/lib/data";
 
 export default function HomePage() {
   return (
@@ -84,13 +31,13 @@ export default function HomePage() {
                 where your little ones can grow, learn, and thrive.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg">
+                <Button size="lg" asChild>
                   <Link href="/contact/" className="flex items-center">
                     Schedule a Tour
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                <Button variant="outline" size="lg">
+                <Button variant="outline" size="lg" asChild>
                   <Link href="/programs/">Explore Programs</Link>
                 </Button>
               </div>
@@ -114,7 +61,7 @@ export default function HomePage() {
               </div>
               {/* Trust badges floating */}
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex flex-wrap justify-center gap-2">
-                {trustBadges.map((badge, index) => (
+                {trustBadgesData.map((badge, index) => (
                   <div
                     key={index}
                     className="bg-background border rounded-full px-4 py-2 flex items-center gap-2 shadow-sm"
@@ -162,7 +109,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {programs.map((program) => (
+            {programsData.slice(0, 3).map((program) => (
               <Card key={program.title} className="group hover:shadow-lg transition-shadow">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
@@ -178,7 +125,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="text-center mt-10">
-            <Button variant="outline">
+            <Button variant="outline" asChild>
               <Link href="/programs/">View All Programs</Link>
             </Button>
           </div>
@@ -207,7 +154,7 @@ export default function HomePage() {
                 ))}
               </div>
               <div className="mt-8">
-                <Button>
+                <Button asChild>
                   <Link href="/about/">Learn More About Us</Link>
                 </Button>
               </div>
@@ -245,7 +192,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
+            {testimonialsData.slice(0, 3).map((testimonial, index) => (
               <Card key={index} className="h-full">
                 <CardContent className="pt-6">
                   <div className="flex mb-4">
@@ -274,18 +221,19 @@ export default function HomePage() {
             with their most precious treasures. We can&apos;t wait to meet you!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary">
+            <Button size="lg" variant="secondary" asChild>
               <Link href="/contact/" className="flex items-center">
                 Schedule a Tour
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10">
-              <a href="tel:+19722860357" className="flex items-center">
-                <Phone className="mr-2 h-5 w-5" />
-                Call Us Now
-              </a>
-            </Button>
+            <a 
+              href={`tel:${contactInfoData.phone.raw}`}
+              className="inline-flex items-center justify-center rounded-md border border-primary-foreground bg-transparent px-8 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-foreground/10 transition-colors"
+            >
+              <Phone className="mr-2 h-5 w-5" />
+              Call Us Now
+            </a>
           </div>
         </div>
       </section>

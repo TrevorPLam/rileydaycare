@@ -1,55 +1,13 @@
 import type { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Award, Heart, BookOpen, Users } from "lucide-react";
+import { Award } from "lucide-react";
+import { leadershipData, teachersData, staffQualificationsData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Our Staff",
   description: "Meet the caring, qualified team at Riley Day Care. Our experienced staff is dedicated to providing nurturing care and early education in Dallas, TX.",
 };
-
-const leadership = [
-  {
-    name: "Director",
-    role: "Center Director",
-    credentials: ["Bachelor's in Early Childhood Education", "Texas Child Care Director Credential", "15+ years experience"],
-    bio: "Our Director leads Riley Day Care with passion and expertise, ensuring the highest standards of care and education for every child.",
-    icon: Award,
-  },
-];
-
-const teachers = [
-  {
-    name: "Lead Infant Teacher",
-    role: "Infant Room Lead",
-    credentials: ["CDA Credential", "Infant/Child CPR Certified", "5+ years infant care experience"],
-    bio: "Specialized in infant development and creating nurturing environments for our youngest learners.",
-    icon: Heart,
-  },
-  {
-    name: "Lead Toddler Teacher",
-    role: "Toddler Room Lead",
-    credentials: ["Associate's in Early Childhood Education", "CDA Credential", "First Aid Certified"],
-    bio: "Expert in guiding toddlers through their exciting developmental milestones with patience and creativity.",
-    icon: Users,
-  },
-  {
-    name: "Lead Preschool Teacher",
-    role: "Preschool Room Lead",
-    credentials: ["Bachelor's in Elementary Education", "Texas Teaching Certificate", "Curriculum Development Certified"],
-    bio: "Dedicated to preparing preschoolers for kindergarten success through engaging, age-appropriate learning activities.",
-    icon: BookOpen,
-  },
-];
-
-const qualifications = [
-  "All staff undergo comprehensive background checks",
-  "CPR and First Aid certification required for all employees",
-  "Ongoing professional development and training",
-  "Early childhood education credentials preferred",
-  "Regular performance evaluations",
-  "Passion for working with children essential",
-];
 
 export default function StaffPage() {
   return (
@@ -74,7 +32,7 @@ export default function StaffPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-12">Leadership</h2>
           <div className="max-w-2xl mx-auto">
-            {leadership.map((person) => (
+            {leadershipData.map((person) => (
               <Card key={person.name}>
                 <CardContent className="p-8">
                   <div className="flex flex-col md:flex-row gap-6 items-start">
@@ -106,7 +64,7 @@ export default function StaffPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-12">Our Teachers</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            {teachers.map((teacher) => (
+            {teachersData.map((teacher) => (
               <Card key={teacher.name} className="h-full">
                 <CardHeader>
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -143,7 +101,7 @@ export default function StaffPage() {
                 your child receives the best care possible.
               </p>
               <ul className="space-y-3">
-                {qualifications.map((qual, index) => (
+                {staffQualificationsData.map((qual, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <Award className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <span>{qual}</span>

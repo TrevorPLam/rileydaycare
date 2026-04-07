@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Select, SelectItem } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
@@ -14,6 +15,11 @@ import {
   ArrowRight
 } from "lucide-react";
 import Link from "next/link";
+import { contactInfoData } from "@/lib/data";
+
+// TODO: Replace YOUR_FORM_ID with actual Formspree form ID
+// Get your form ID from https://formspree.io/register
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -48,8 +54,11 @@ export default function ContactPage() {
                   <Phone className="h-5 w-5 text-primary" />
                 </div>
                 <h3 className="font-semibold mb-1">Phone</h3>
-                <a href="tel:+19722860357" className="text-sm text-muted-foreground hover:text-primary">
-                  (972) 286-0357
+                <a 
+                  href={`tel:${contactInfoData.phone.raw}`}
+                  className="text-sm text-muted-foreground hover:text-primary"
+                >
+                  {contactInfoData.phone.formatted}
                 </a>
               </CardContent>
             </Card>
@@ -71,8 +80,8 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-semibold mb-1">Address</h3>
                 <p className="text-sm text-muted-foreground">
-                  1509 Haymarket Rd<br />
-                  Dallas, TX 75253
+                  {contactInfoData.address.street}<br />
+                  {contactInfoData.address.city}, {contactInfoData.address.state} {contactInfoData.address.zip}
                 </p>
               </CardContent>
             </Card>
@@ -102,7 +111,7 @@ export default function ContactPage() {
               <p className="text-muted-foreground mb-6">
                 Fill out the form below and we&apos;ll get back to you within 24 hours.
               </p>
-              <form className="space-y-6" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <form className="space-y-6" action={FORMSPREE_ENDPOINT} method="POST">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name *</Label>
@@ -162,18 +171,17 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="programInterest">Program of Interest</Label>
-                  <select 
+                  <Select 
                     id="programInterest" 
                     name="programInterest"
                     aria-label="Program of Interest"
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <option value="">Select a program</option>
-                    <option value="infant">Infant Care (6 weeks - 12 months)</option>
-                    <option value="toddler">Toddler Program (1 - 3 years)</option>
-                    <option value="preschool">Preschool Program (3 - 5 years)</option>
-                    <option value="unsure">Not sure / Need guidance</option>
-                  </select>
+                    <SelectItem value="">Select a program</SelectItem>
+                    <SelectItem value="infant">Infant Care (6 weeks - 12 months)</SelectItem>
+                    <SelectItem value="toddler">Toddler Program (1 - 3 years)</SelectItem>
+                    <SelectItem value="preschool">Preschool Program (3 - 5 years)</SelectItem>
+                    <SelectItem value="unsure">Not sure / Need guidance</SelectItem>
+                  </Select>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="startDate">Desired Start Date</Label>
@@ -218,7 +226,7 @@ export default function ContactPage() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Riley Day Care Location"
-                  className="grayscale-20"
+                  className="grayscale-[20%]"
                 />
               </div>
               <div className="mt-6 space-y-3">
@@ -231,9 +239,9 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-primary shrink-0" />
-                  <a href="tel:+19722860357" className="hover:text-primary">
-                    (972) 286-0357
-                  </a>
+                  <a href={`tel:${contactInfoData.phone.raw}`} className="hover:text-primary">
+                  {contactInfoData.phone.formatted}
+                </a>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -258,18 +266,12 @@ export default function ContactPage() {
               We&apos;d love to show you around and answer all your questions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary">
-                <a href="tel:+19722860357" className="flex items-center">
-                  <Phone className="mr-2 h-5 w-5" />
-                  Call to Schedule
+                <a 
+                  href={`tel:${contactInfoData.phone.raw}`}
+                  className="inline-flex items-center justify-center rounded-md bg-secondary px-8 py-3 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 transition-colors"
+                >
+                  Call {contactInfoData.phone.formatted}
                 </a>
-              </Button>
-              <Button size="lg" variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10">
-                <Link href="/programs/" className="flex items-center">
-                  Explore Programs
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
             </div>
           </div>
         </div>

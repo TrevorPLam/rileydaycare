@@ -10,43 +10,12 @@ import {
   Clock,
   Sparkles
 } from "lucide-react";
+import { coreValuesData, certificationsData } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: "Learn about Riley Day Care's mission, values, and commitment to providing quality childcare in Dallas, Texas for over 10 years.",
 };
-
-const values = [
-  {
-    title: "Safety First",
-    description: "Your child's safety is our top priority. Our facility is secured with controlled access and all staff are background-checked.",
-    icon: Shield,
-  },
-  {
-    title: "Loving Care",
-    description: "We treat every child as our own, providing warm, nurturing care that helps children feel secure and loved.",
-    icon: Heart,
-  },
-  {
-    title: "Learning Through Play",
-    description: "Our curriculum balances structured learning with creative play to foster development in all areas.",
-    icon: Sparkles,
-  },
-  {
-    title: "Qualified Staff",
-    description: "Our teachers are experienced, certified, and passionate about early childhood education.",
-    icon: Award,
-  },
-];
-
-const certifications = [
-  "Licensed by Texas Department of Family and Protective Services",
-  "All staff CPR and First Aid certified",
-  "Background checks completed for all employees",
-  "Regular health and safety inspections",
-  "USDA-approved meal program",
-  "Continuing education requirements for staff",
-];
 
 export default function AboutPage() {
   return (
@@ -91,7 +60,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value) => (
+            {coreValuesData.map((value) => (
               <Card key={value.title} className="h-full">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
@@ -167,7 +136,7 @@ export default function AboutPage() {
                 the best possible care.
               </p>
               <div className="space-y-3">
-                {certifications.map((cert, index) => (
+                {certificationsData.map((cert, index) => (
                   <div key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <span>{cert}</span>
